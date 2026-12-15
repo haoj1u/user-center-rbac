@@ -1,0 +1,79 @@
+# =============================================================================
+# 本地配置示例：复制本文件为同目录下的 application.yml 后按实际情况修改
+#   cp application-example.yml application.yml
+# application.yml 已被 .gitignore 忽略，不会提交到仓库
+# =============================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: user-center-rbac
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    # 改成你实际使用的 PostgreSQL 地址 / 库名 / 账号
+    url: jdbc:postgresql://localhost:5432/ucrbac
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      password:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # 库里已有手工建好的表时：Flyway 以 baseline-version 为基线，只执行更高版本的脚本。
+    #  - 只手工执行过 V1（表结构）→ 保持 baseline-version: 1，V2 种子数据会被执行
+    #  - V1、V2 都手工执行过   → 把 baseline-version 改成 2（否则 V2 会重复插入主键冲突）
+    #  - 完全不想让 Flyway 动库 → enabled: false
+    baseline-on-migrate: true
+    baseline-version: 1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  jwt:
+    issuer: user-center-rbac
+    # HS256 要求至少 32 字节的 Base64 字符串，本地开发可自行换成任意长随机串
+    secret: dWNyYmFjLWRldi1vbmx5LXNlY3JldC1jaGFuZ2UtbWUtaW4tcHJvZHVjdGlvbg==
+    access-ttl: 15m
+    refresh-ttl: 7d
+  security:
+    # 单账号互踢：同一用户仅保留最新一个会话
+    single-session: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.ucrbac: debug
