@@ -42,6 +42,8 @@ public class R<T> implements Serializable {
         return new R<>(code, message, null);
     }
 
+    /** 仅服务端判断用，不参与 JSON 序列化 */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public boolean isSuccess() {
         return this.code == ResultCode.SUCCESS.getCode();
     }
