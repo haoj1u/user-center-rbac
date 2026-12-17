@@ -100,6 +100,19 @@ public class TokenStore {
         }
     }
 
+    /**
+     * 清理指定用户的会话（禁用、改密、改角色、删角色等场景）。
+     * 单账号模式下通过 auth:user-sid:{userId} 定位当前会话；非单账号模式没有该映射，只依赖权限版本号在刷新时生效。
+     */
+    public void clearUserSessions(Long userId) {
+        String userSidKey = USER_SID_KEY + userId;
+        String sid = redis.opsForValue().get(userSidKey);
+        if (sid != null && !sid.isBlank()) {
+            clearSession(sid);
+            redis.delete(userSidKey);
+        }
+    }
+
     /** 登出：清会话 + 拉黑当前访问令牌 */
     public void revoke(String sid, String jti, Duration accessRemaining) {
         clearSession(sid);

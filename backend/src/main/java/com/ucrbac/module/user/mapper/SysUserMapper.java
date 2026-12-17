@@ -22,4 +22,30 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
             ORDER BY r.code
             """)
     List<String> selectRoleCodesByUserId(@Param("userId") Long userId);
+
+    /**
+     * 查询拥有指定角色且未删除的用户 ID（角色变更、禁用时用于失效会话）。
+     */
+    @Select("""
+            SELECT ur.user_id
+            FROM sys_user_role ur
+            JOIN sys_user u ON u.id = ur.user_id AND u.deleted = 0
+            WHERE ur.role_id = #{roleId}
+            ORDER BY ur.user_id
+            """)
+    List<Long> selectUserIdsByRoleId(@Param("roleId") Long roleId);
+
+    /**
+     * 查询通过角色间接拥有指定权限且未删除的用户 ID（权限变更、删除时用于失效会话）。
+     */
+    @Select("""
+            SELECT DISTINCT ur.user_id
+            FROM sys_user_role ur
+            JOIN sys_user u ON u.id = ur.user_id AND u.deleted = 0
+            JOIN sys_role r ON r.id = ur.role_id AND r.deleted = 0
+            JOIN sys_role_permission rp ON rp.role_id = r.id
+            WHERE rp.permission_id = #{permissionId}
+            ORDER BY ur.user_id
+            """)
+    List<Long> selectUserIdsByPermissionId(@Param("permissionId") Long permissionId);
 }

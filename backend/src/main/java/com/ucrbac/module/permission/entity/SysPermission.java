@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.ucrbac.common.enums.EnableStatus;
 import com.ucrbac.module.permission.enums.PermissionType;
 import lombok.Data;
 
@@ -46,8 +47,7 @@ public class SysPermission {
     /** 1 显示 0 隐藏 */
     private Integer visible;
 
-    /** 1 启用 0 禁用 */
-    private Integer status;
+    private EnableStatus status;
 
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
