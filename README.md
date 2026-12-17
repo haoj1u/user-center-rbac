@@ -48,4 +48,4 @@ Flyway 开关、`baseline-on-migrate`、`baseline-version` 都在 `application.y
 - [x] 批次2 安全基座：登录 / 刷新 / 登出 / JWT 过滤器 / 当前用户信息与菜单
 - [x] 批次3 RBAC：用户、角色、权限 CRUD 与分配，`@PreAuthorize` 接口鉴权
 - [x] 批次4 个人中心：资料读写、改密；操作日志 AOP；登录/操作日志查询
-- [ ] 批次5 前端页面与后端菜单驱动的动态路由
+- [x] 批次5 前端页面：动态路由/菜单、用户/角色/权限/日志/个人中心

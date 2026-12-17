@@ -4,24 +4,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/store/user'
 
-interface NavItem {
-  path: string
-  title: string
-  icon: string
-}
-
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 
-// 批次5：改为后端 /auth/menus 下发的菜单树渲染
-const navItems: NavItem[] = [
-  { path: '/dashboard', title: '首页', icon: 'Odometer' },
-  { path: '/profile', title: '个人中心', icon: 'UserFilled' },
-]
-
 const activeMenu = computed(() => route.path)
 const pageTitle = computed(() => (route.meta.title as string | undefined) ?? '')
+const showProfileEntry = computed(() => userStore.hasPermission('profile:view'))
 
 async function handleLogout() {
   try {
@@ -34,7 +23,9 @@ async function handleLogout() {
 }
 
 function handleCommand(command: string) {
-  if (command === 'logout') {
+  if (command === 'profile') {
+    void router.push('/profile')
+  } else if (command === 'logout') {
     void handleLogout()
   }
 }
@@ -45,10 +36,29 @@ function handleCommand(command: string) {
     <el-aside class="layout__aside" width="216px">
       <div class="layout__logo">USER CENTER</div>
       <el-menu :default-active="activeMenu" router class="layout__menu">
-        <el-menu-item v-for="item in navItems" :key="item.path" :index="item.path">
-          <el-icon><component :is="item.icon" /></el-icon>
-          <span>{{ item.title }}</span>
-        </el-menu-item>
+        <template v-for="item in userStore.menus" :key="item.id">
+          <el-sub-menu
+            v-if="item.children && item.children.length"
+            :index="item.path || `dir-${item.id}`"
+          >
+            <template #title>
+              <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
+              <span>{{ item.name }}</span>
+            </template>
+            <el-menu-item
+              v-for="child in item.children"
+              :key="child.id"
+              :index="child.path || `menu-${child.id}`"
+            >
+              <el-icon v-if="child.icon"><component :is="child.icon" /></el-icon>
+              <span>{{ child.name }}</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-menu-item v-else-if="item.type === 2" :index="item.path || `menu-${item.id}`">
+            <el-icon v-if="item.icon"><component :is="item.icon" /></el-icon>
+            <span>{{ item.name }}</span>
+          </el-menu-item>
+        </template>
       </el-menu>
     </el-aside>
 
@@ -62,10 +72,8 @@ function handleCommand(command: string) {
           </span>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item command="profile" @click="router.push('/profile')">
-                个人中心
-              </el-dropdown-item>
-              <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+              <el-dropdown-item v-if="showProfileEntry" command="profile">个人中心</el-dropdown-item>
+              <el-dropdown-item command="logout" :divided="showProfileEntry">退出登录</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -104,6 +112,7 @@ function handleCommand(command: string) {
   &__menu {
     border-right: none;
     flex: 1;
+    overflow-y: auto;
   }
 
   &__header {

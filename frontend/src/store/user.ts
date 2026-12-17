@@ -55,6 +55,11 @@ export const useUserStore = defineStore('user', () => {
     await loadProfile()
   }
 
+  /** 仅刷新用户信息（个人资料保存后调用，不重拉菜单） */
+  async function refreshUserInfo() {
+    userInfo.value = await getMe()
+  }
+
   async function logout() {
     try {
       await logoutApi()
@@ -81,6 +86,7 @@ export const useUserStore = defineStore('user', () => {
     login,
     loadProfile,
     ensureProfile,
+    refreshUserInfo,
     logout,
     hasPermission,
   }
