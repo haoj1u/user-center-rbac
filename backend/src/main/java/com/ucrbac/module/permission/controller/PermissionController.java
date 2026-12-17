@@ -1,6 +1,7 @@
 package com.ucrbac.module.permission.controller;
 
 import com.ucrbac.common.R;
+import com.ucrbac.common.annotation.OperationLog;
 import com.ucrbac.module.permission.dto.PermissionSaveDTO;
 import com.ucrbac.module.permission.service.PermissionService;
 import com.ucrbac.module.permission.vo.PermissionTreeVO;
@@ -36,6 +37,7 @@ public class PermissionController {
     }
 
     @Operation(summary = "新增权限节点")
+    @OperationLog(module = "权限管理", action = "新增权限节点")
     @PreAuthorize("hasAuthority('system:permission:create')")
     @PostMapping
     public R<Long> create(@Valid @RequestBody PermissionSaveDTO dto) {
@@ -43,6 +45,7 @@ public class PermissionController {
     }
 
     @Operation(summary = "编辑权限节点")
+    @OperationLog(module = "权限管理", action = "编辑权限节点")
     @PreAuthorize("hasAuthority('system:permission:update')")
     @PutMapping("/{id}")
     public R<Void> update(@PathVariable Long id, @Valid @RequestBody PermissionSaveDTO dto) {
@@ -51,6 +54,7 @@ public class PermissionController {
     }
 
     @Operation(summary = "删除权限节点（存在子节点时拒绝）")
+    @OperationLog(module = "权限管理", action = "删除权限节点")
     @PreAuthorize("hasAuthority('system:permission:delete')")
     @DeleteMapping("/{id}")
     public R<Void> delete(@PathVariable Long id) {

@@ -2,6 +2,7 @@ package com.ucrbac.module.user.controller;
 
 import com.ucrbac.common.PageResult;
 import com.ucrbac.common.R;
+import com.ucrbac.common.annotation.OperationLog;
 import com.ucrbac.module.user.dto.AssignRolesDTO;
 import com.ucrbac.module.user.dto.ResetPasswordDTO;
 import com.ucrbac.module.user.dto.UserCreateDTO;
@@ -40,6 +41,7 @@ public class UserController {
     }
 
     @Operation(summary = "新增用户")
+    @OperationLog(module = "用户管理", action = "新增用户")
     @PreAuthorize("hasAuthority('system:user:create')")
     @PostMapping
     public R<Long> create(@Valid @RequestBody UserCreateDTO dto) {
@@ -47,6 +49,7 @@ public class UserController {
     }
 
     @Operation(summary = "编辑用户")
+    @OperationLog(module = "用户管理", action = "编辑用户")
     @PreAuthorize("hasAuthority('system:user:update')")
     @PutMapping("/{id}")
     public R<Void> update(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO dto) {
@@ -55,6 +58,7 @@ public class UserController {
     }
 
     @Operation(summary = "删除用户（逻辑删除）")
+    @OperationLog(module = "用户管理", action = "删除用户")
     @PreAuthorize("hasAuthority('system:user:delete')")
     @DeleteMapping("/{id}")
     public R<Void> delete(@PathVariable Long id) {
@@ -63,6 +67,7 @@ public class UserController {
     }
 
     @Operation(summary = "重置密码（会强制该用户重新登录）")
+    @OperationLog(module = "用户管理", action = "重置密码")
     @PreAuthorize("hasAuthority('system:user:reset-password')")
     @PutMapping("/{id}/password")
     public R<Void> resetPassword(@PathVariable Long id, @Valid @RequestBody ResetPasswordDTO dto) {
@@ -71,6 +76,7 @@ public class UserController {
     }
 
     @Operation(summary = "分配角色（全量覆盖）")
+    @OperationLog(module = "用户管理", action = "分配角色")
     @PreAuthorize("hasAuthority('system:user:assign-role')")
     @PutMapping("/{id}/roles")
     public R<Void> assignRoles(@PathVariable Long id, @Valid @RequestBody AssignRolesDTO dto) {
@@ -79,6 +85,7 @@ public class UserController {
     }
 
     @Operation(summary = "启用/禁用用户")
+    @OperationLog(module = "用户管理", action = "启用/禁用用户")
     @PreAuthorize("hasAuthority('system:user:update')")
     @PutMapping("/{id}/status")
     public R<Void> updateStatus(@PathVariable Long id, @Valid @RequestBody UserStatusDTO dto) {

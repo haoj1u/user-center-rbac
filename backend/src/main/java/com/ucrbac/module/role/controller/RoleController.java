@@ -2,6 +2,7 @@ package com.ucrbac.module.role.controller;
 
 import com.ucrbac.common.PageResult;
 import com.ucrbac.common.R;
+import com.ucrbac.common.annotation.OperationLog;
 import com.ucrbac.module.role.dto.AssignPermissionsDTO;
 import com.ucrbac.module.role.dto.RoleCreateDTO;
 import com.ucrbac.module.role.dto.RoleQuery;
@@ -55,6 +56,7 @@ public class RoleController {
     }
 
     @Operation(summary = "新增角色")
+    @OperationLog(module = "角色管理", action = "新增角色")
     @PreAuthorize("hasAuthority('system:role:create')")
     @PostMapping
     public R<Long> create(@Valid @RequestBody RoleCreateDTO dto) {
@@ -62,6 +64,7 @@ public class RoleController {
     }
 
     @Operation(summary = "编辑角色")
+    @OperationLog(module = "角色管理", action = "编辑角色")
     @PreAuthorize("hasAuthority('system:role:update')")
     @PutMapping("/{id}")
     public R<Void> update(@PathVariable Long id, @Valid @RequestBody RoleUpdateDTO dto) {
@@ -70,6 +73,7 @@ public class RoleController {
     }
 
     @Operation(summary = "删除角色（逻辑删除）")
+    @OperationLog(module = "角色管理", action = "删除角色")
     @PreAuthorize("hasAuthority('system:role:delete')")
     @DeleteMapping("/{id}")
     public R<Void> delete(@PathVariable Long id) {
@@ -78,6 +82,7 @@ public class RoleController {
     }
 
     @Operation(summary = "分配权限（全量覆盖）")
+    @OperationLog(module = "角色管理", action = "分配权限")
     @PreAuthorize("hasAuthority('system:role:assign-permission')")
     @PutMapping("/{id}/permissions")
     public R<Void> assignPermissions(@PathVariable Long id, @Valid @RequestBody AssignPermissionsDTO dto) {
